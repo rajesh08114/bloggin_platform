@@ -32,7 +32,7 @@ DATABASE_URL="your_neon_postgres_connection_string"
 NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME="your_cloud_name"
 CLOUDINARY_API_KEY="your_api_key"
 CLOUDINARY_API_SECRET="your_api_secret"
-NEXTAUTH_SECRET="any_random_secure_key"
+
 ```
 
 ### 4️⃣ Run Database Migrations
