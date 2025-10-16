@@ -73,11 +73,16 @@ export const postRouter = router({
       return { success: true, post: newPost };
     }),
 
-  delete: publicProcedure.input(z.number()).mutation(async ({ input }) => {
-    await db.delete(posts).where(eq(posts.id, input));
-    await db.delete(postCategories).where(eq(postCategories.postId, input));
+  delete: publicProcedure
+  .input(z.number())
+  .mutation(async ({ input }) => {
+    await db.transaction(async (tx) => {
+      await tx.delete(postCategories).where(eq(postCategories.postId, input));
+      await tx.delete(posts).where(eq(posts.id, input));
+    });
     return { success: true };
-  }),  
+  }),
+
 
   update: publicProcedure
     .input(

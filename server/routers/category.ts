@@ -2,7 +2,7 @@ import { z } from "zod";
 import { router, publicProcedure } from "../trpc";
 import { eq, and, like, ne } from "drizzle-orm";
 import { db } from "../../lib/db";
-import { categories } from "../schema";
+import { categories ,postCategories } from "../schema";
 import slugify from "../../lib/slugify";
 
 export const categoryRouter = router({
@@ -49,8 +49,15 @@ checkSlugExists: publicProcedure
     return existing.length > 0;
   }),
 
-  delete: publicProcedure.input(z.number()).mutation(async ({ input }) => {
-    await db.delete(categories).where(eq(categories.id, input));
+  delete: publicProcedure
+  .input(z.number())
+  .mutation(async ({ input }) => {
+    await db.transaction(async (tx) => {
+      await tx.delete(postCategories).where(eq(postCategories.categoryId, input));
+      await tx.delete(categories).where(eq(categories.id, input));
+    });
+
     return { success: true };
   }),
+
 });
