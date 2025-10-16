@@ -1,7 +1,3 @@
-Perfect 👍 You’ve already given all the right context. Here’s a clean, professional **README.md** you can directly include in your GitHub repo for your **Next.js + Cloudinary + Prisma (Drizzle ORM) Blogging Platform**.
-
-I’ll format it in Markdown, with clarity and professionalism for evaluation or portfolio use.
-
 ---
 
 # 📝 Blogging Platform
