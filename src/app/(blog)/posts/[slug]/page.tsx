@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { trpc } from "../../../../utils/trpc";
 import { getPostBySlug } from "../../../../../server/helpers/post";
+import MarkdownPreview from "@/components/MarkdownPreview";
  
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
@@ -21,7 +22,8 @@ export default async function PostPage({ params }: { params: { slug: string } })
       <img src={post.imageUrl || ""} alt={post.title} className="w-full h-full object-cover rounded mb-4" />
       <h1 className="text-3xl font-bold mb-2">{post.title}</h1>
       <p className="text-sm text-gray-500">
-        {post.content}
+        <MarkdownPreview content={post.content} />
+        
       </p>
       <div className="mt-4 text-gray-600">
         <p>Published: {post.published ? "Yes" : "No"}</p>
